@@ -1,0 +1,33 @@
+{
+  "_note": "Preset partners for the \"Your business\" select: display name -> utm_source, used as-is. \"Other\" becomes parexp-<slug>; empty or \"I'd rather not say\" becomes parexp-general.",
+  "partners": [
+    {
+      "name": "Airsports Tenerife",
+      "slug": "airsports"
+    },
+    {
+      "name": "Buen Surf School",
+      "slug": "buensurf"
+    },
+    {
+      "name": "Easytours 2.0",
+      "slug": "easytours"
+    },
+    {
+      "name": "K16 Surf School",
+      "slug": "k16"
+    },
+    {
+      "name": "La Escafandra",
+      "slug": "laescafandra"
+    },
+    {
+      "name": "Martianez Adventures",
+      "slug": "martianez"
+    },
+    {
+      "name": "Teno Activo",
+      "slug": "tenoactivo"
+    }
+  ]
+}

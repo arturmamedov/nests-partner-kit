@@ -1,0 +1,195 @@
+{
+  "baseUrl": "https://nestpass.ai/partners/",
+  "siteOrigin": "https://nestshostels.com",
+  "brand": "Nests Hostels",
+  "hostelName": {
+    "default": "{name} Nest Hostel",
+    "by": "{name} by Nest"
+  },
+  "_hostelName": "A hostel's display name: 'by' when its connector is \"by\" (Pura Vida by Nest), 'default' otherwise.",
+  "languages": [
+    "es",
+    "en",
+    "it",
+    "de",
+    "fr"
+  ],
+  "languageNames": {
+    "es": "Español",
+    "en": "English",
+    "it": "Italiano",
+    "de": "Deutsch",
+    "fr": "Français"
+  },
+  "defaultLanguage": "es",
+  "languageHomes": {
+    "es": "https://nestshostels.com/",
+    "en": "https://nestshostels.com/en/",
+    "it": "https://nestshostels.com/it/",
+    "de": "https://nestshostels.com/de/",
+    "fr": "https://nestshostels.com/fr/"
+  },
+  "hostelUrlsPerLanguage": true,
+  "_hostelUrlsPerLanguage": "true = a hostel link follows the page language: languageHomes[lang] + w_url (Artur, 2026-12-09). The theme's production snapshots of 2026-12-02/03 showed every hostel published in all five languages under its Spanish slug. A new hostel's translations can lag: check them before adding it. false = every language links siteOrigin + w_url.",
+  "islandCounts": {
+    "tf": "tenerife",
+    "gc": "grancanaria"
+  },
+  "_islandCounts": "Placeholder in the texts -> island key in hostels.json: {tf} and {gc} count that island's hostels.",
+  "utm": {
+    "medium": "referral",
+    "campaign": "partner-kit",
+    "customPrefix": "parexp-",
+    "fallbackSource": "parexp-general",
+    "slugMaxLength": 40
+  },
+  "contact": {
+    "whatsapp": {
+      "number": "393333544990",
+      "display": "+39 333 354 4990",
+      "who": "Artur"
+    },
+    "email": {
+      "address": "actividadesnesthostels@gmail.com",
+      "who": "Maximiliano García"
+    }
+  },
+  "photos": [
+    {
+      "file": "photos/nests-hostels-foto-pizza-duque.jpg",
+      "label": "ph1"
+    },
+    {
+      "file": "photos/nests-hostels-foto-surf.jpg",
+      "label": "ph2"
+    },
+    {
+      "file": "photos/nests-hostels-foto-piscina-duque.jpg",
+      "label": "ph3"
+    },
+    {
+      "file": "photos/nests-hostels-foto-salon-medano.jpg",
+      "label": "ph4"
+    },
+    {
+      "file": "photos/nests-hostels-foto-teide-atardecer.jpg",
+      "label": "ph5"
+    },
+    {
+      "file": "photos/nests-hostels-foto-teide-subida.jpg",
+      "label": "ph6"
+    }
+  ],
+  "logos": [
+    {
+      "file": "logos/nests-hostels-logo-oscuro.png",
+      "label": "l5",
+      "bg": "light"
+    },
+    {
+      "file": "logos/nests-hostels-logo-turquesa.png",
+      "label": "l1",
+      "bg": "light"
+    },
+    {
+      "file": "logos/nests-hostels-logo-blanco.png",
+      "label": "l2",
+      "bg": "dark"
+    },
+    {
+      "file": "logos/nests-hostels-ala-turquesa.png",
+      "label": "l3",
+      "bg": "light"
+    },
+    {
+      "file": "logos/nests-hostels-ala-blanco.png",
+      "label": "l4",
+      "bg": "dark"
+    }
+  ],
+  "banners": {
+    "file": "banners/nests-hostels-{format}-{colour}-{lang}.{ext}",
+    "_file": "The public contract: a pasted Copy HTML loads baseUrl + this path, so a name may never change once uploaded. {ext} is the format's type. See README, \"The contract\".",
+    "colours": [
+      {
+        "id": "night",
+        "label": "cNight"
+      },
+      {
+        "id": "teal",
+        "label": "cTeal"
+      },
+      {
+        "id": "cream",
+        "label": "cCream"
+      }
+    ],
+    "defaultColour": "night",
+    "formats": [
+      {
+        "id": "300x250",
+        "w": 300,
+        "h": 250,
+        "label": "b1",
+        "type": "jpg"
+      },
+      {
+        "id": "728x90",
+        "w": 728,
+        "h": 90,
+        "label": "b2",
+        "type": "jpg"
+      },
+      {
+        "id": "320x100",
+        "w": 320,
+        "h": 100,
+        "label": "b3",
+        "type": "jpg"
+      },
+      {
+        "id": "1200x628",
+        "w": 1200,
+        "h": 628,
+        "label": "b4",
+        "type": "jpg"
+      },
+      {
+        "id": "instagram-1080x1080",
+        "w": 1080,
+        "h": 1080,
+        "label": "b5",
+        "social": true,
+        "type": "jpg"
+      },
+      {
+        "id": "story-1080x1920",
+        "w": 1080,
+        "h": 1920,
+        "label": "b6",
+        "social": true,
+        "type": "jpg"
+      }
+    ],
+    "seals": [
+      {
+        "id": "nest",
+        "file": "seal/nests-hostels-sello-nest.png",
+        "w": 200,
+        "h": 200,
+        "label": "sealR",
+        "alt": "sealAltR",
+        "perLanguage": false
+      },
+      {
+        "id": "horizontal",
+        "file": "banners/nests-hostels-sello-horizontal-{lang}.png",
+        "w": 310,
+        "h": 90,
+        "label": "sealH",
+        "alt": "sealAlt",
+        "perLanguage": true
+      }
+    ]
+  }
+}

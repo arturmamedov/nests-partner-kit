@@ -1,0 +1,21 @@
+{
+  "_note": "General destinations, in this order, before the hostels. 'home' has no fixed URL: it is the website home for the page's language (site.json languageHomes).",
+  "default": "experiencias",
+  "pages": [
+    {
+      "key": "experiencias",
+      "label": "pExp",
+      "url": "https://nestshostels.com/experiencias/"
+    },
+    {
+      "key": "home",
+      "label": "pHome",
+      "url": null
+    },
+    {
+      "key": "todos",
+      "label": "pAll",
+      "url": "https://nestshostels.com/nests-hostels/"
+    }
+  ]
+}
