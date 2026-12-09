@@ -1,0 +1,38 @@
+# The partner kit's folder, https://nestpass.ai/partners/. These rules reach this folder only: the
+# domain root's .htaccess and robots.txt belong to nestpass-tools and are never touched from here.
+#
+# Only lines the IONOS host accepts in a folder's .htaccess: headers, rewrites and FilesMatch. It
+# answers every page with a 403 when this file holds an Options, php_flag or <If> line
+# (nest-flyers docs/reports/host-facts.md). tests/files.spec.ts holds this file to that list.
+
+# For partners, not for search engines. robots.txt counts only at the domain's root (nestpass.ai's
+# asks every crawler to stay out), so every answer here says it too, images included.
+<IfModule mod_headers.c>
+    Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+
+# Caching. The banner names are a public contract and a file is replaced in place on purpose
+# (README, "The contract"), so images keep a day, then revalidate: never "immutable". The page, its
+# script and styles and the data keep their names too, so the browser re-checks them on every visit
+# (a quick 304 when nothing changed), and a data edit shows at once.
+<IfModule mod_headers.c>
+    <FilesMatch "\.(jpe?g|png|woff2)$">
+        Header set Cache-Control "max-age=86400, stale-while-revalidate=604800"
+    </FilesMatch>
+    <FilesMatch "\.(html|js|css|json|txt)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # http:// goes to https:// (the domain doesn't redirect this folder itself, and the page's Copy
+    # buttons need https). X-Forwarded-Proto covers TLS ending at a proxy in front of Apache. The
+    # path comes from the request line as sent, not REQUEST_URI, which IONOS's MultiViews may
+    # already have rewritten. Same block as nest-island-maps' public/.htaccess.
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+    RewriteCond %{THE_REQUEST} ^\S+\s+(?:https?://[^/\s]+)?(/\S*)
+    RewriteRule ^ https://%{HTTP_HOST}%1 [R=301,L,NE]
+</IfModule>
