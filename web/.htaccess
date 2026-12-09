@@ -16,7 +16,7 @@
 # script and styles and the data keep their names too, so the browser re-checks them on every visit
 # (a quick 304 when nothing changed), and a data edit shows at once.
 <IfModule mod_headers.c>
-    <FilesMatch "\.(jpe?g|png|woff2)$">
+    <FilesMatch "\.(jpe?g|png|svg|woff2)$">
         Header set Cache-Control "max-age=86400, stale-while-revalidate=604800"
     </FilesMatch>
     <FilesMatch "\.(html|js|css|json|txt)$">
