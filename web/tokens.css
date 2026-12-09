@@ -1,0 +1,49 @@
+/* The kit's fonts and colours, in one file: the page (index.html) and every banner the renderer
+   draws (scripts/banners.mjs) link it, so the two can't drift apart.
+
+   Fonts: self-hosted copies of the pinned @fontsource files (npm run fonts), the same as nestpass-tools.
+   No third-party requests. tests/files.spec.ts counts the font URLs below against scripts/fonts.mjs.
+
+   Colours: the tools' palette, from nestpass-tools web/hub.css. Bright teal is never text on cream
+   (1.72:1): text teal is --teal. No orange: the website keeps it for Book Now. No yellow. */
+
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/montserrat-latin-500-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/montserrat-latin-600-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/montserrat-latin-700-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Archivo Black';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/archivo-black-latin-400-normal.woff2) format('woff2');
+}
+
+:root {
+  --ink: #141414;
+  --muted: #5b5b52;
+  --line: #ddd6c4;
+  --cream: #f8f4e8;
+  --teal: #0d6f82;
+  --teal-bright: #53ced1;
+  --teal-hover: #7adadc;
+  --night: #083344;
+  --white: #fff;
+}
