@@ -120,12 +120,12 @@
         "label": "cTeal"
       },
       {
-        "id": "cream",
-        "label": "cCream"
-      },
-      {
         "id": "white",
         "label": "cWhite"
+      },
+      {
+        "id": "cream",
+        "label": "cCream"
       }
     ],
     "defaultColour": "night",
