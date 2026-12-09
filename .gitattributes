@@ -1,0 +1,6 @@
+# LF everywhere, as in nestpass-tools: web/ is uploaded as it is, the tests compare web/fonts/ byte
+# for byte with the @fontsource packages, and the banners' inputs hash reads text files.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.woff2 binary
