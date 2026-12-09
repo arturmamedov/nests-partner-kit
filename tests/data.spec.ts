@@ -92,3 +92,21 @@ test('every format and colour in site.json has a banner layout and a palette', (
   expect(Object.keys(LAYOUTS).sort()).toEqual(site.banners.formats.map((f: any) => f.id).sort());
   expect(Object.keys(PALETTES).sort()).toEqual(site.banners.colours.map((c: any) => c.id).sort());
 });
+
+test('every default and every per-language map in the data points at something that exists', () => {
+  // The page falls back to these when a stored choice is gone: a typo here would break the fallback.
+  expect(site.languages).toContain(site.defaultLanguage);
+  expect(site.banners.colours.map((c: any) => c.id)).toContain(site.banners.defaultColour);
+  expect(pages.map((p: any) => p.key)).toContain(data('pages.json').default);
+  for (const lang of site.languages) {
+    expect(site.languageHomes[lang], `languageHomes.${lang}`).toMatch(/^https:\/\/.+\/$/);
+    expect(site.languageNames[lang], `languageNames.${lang}`).toEqual(expect.any(String));
+  }
+});
+
+test('every text key index.html asks for exists', () => {
+  const html = readFileSync(join(root, 'web', 'index.html'), 'utf8');
+  const keys = [...html.matchAll(/data-i18n(?:-label)?="(\w+)"/g)].map((m) => m[1]);
+  expect(keys.length).toBeGreaterThan(20);
+  for (const key of keys) expect(es[key], key).toEqual(expect.any(String));
+});
