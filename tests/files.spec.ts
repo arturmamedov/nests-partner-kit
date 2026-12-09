@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { data, expect, root, test } from './fixtures';
+import { KIT, data, expect, fill, open, root, test } from './fixtures';
 import { FONTS, LICENSES, source, target } from '../scripts/fonts.mjs';
 import { LOCK, buildJobs, inputsHash } from '../scripts/banners.mjs';
 import { PILL } from '../scripts/banner-layouts.mjs';
@@ -21,9 +21,6 @@ function imageInfo(file: string): { type: 'png' | 'jpg'; w: number; h: number } 
   throw new Error(`${file}: no JPEG frame header`);
 }
 
-/** The test's own reading of the contract, independent of the renderer's code. */
-const named = (template: string, vars: Record<string, string>) => template.replace(/\{(\w+)\}/g, (_, k) => vars[k]);
-
 test('web/fonts holds exactly the pinned @fontsource files (npm run fonts)', () => {
   for (const [pkg, file] of FONTS) expect(readFileSync(target(file)).equals(readFileSync(source(pkg, file))), file).toBe(true);
   for (const [pkg, file, as] of LICENSES) expect(readFileSync(target(as)).equals(readFileSync(source(pkg, file))), as).toBe(true);
@@ -35,13 +32,13 @@ test('every banner and pill the data names exists, with its type and pixel size'
   for (const lang of site.languages) {
     for (const colour of site.banners.colours) {
       for (const f of site.banners.formats) {
-        const path = named(site.banners.file, { format: f.id, colour: colour.id, lang, ext: f.type });
+        const path = fill(site.banners.file, { format: f.id, colour: colour.id, lang, ext: f.type });
         expect(existsSync(web(path)), path).toBe(true);
         expect(imageInfo(web(path)), path).toEqual({ type: f.type, w: f.w, h: f.h });
       }
     }
     for (const seal of site.banners.seals) {
-      const path = named(seal.file, { lang });
+      const path = fill(seal.file, { lang });
       const scale = seal.perLanguage ? PILL.scale : undefined;
       const info = imageInfo(web(path));
       expect(info.type, path).toBe('png');
@@ -71,4 +68,29 @@ test('the folder .htaccess holds only lines the IONOS host accepts', () => {
 
 test('web/ ships no robots.txt: the one at the domain root belongs to nestpass-tools', () => {
   expect(readdirSync(web())).not.toContain('robots.txt');
+});
+
+test('every image and download on the page answers 200, in every language and colour', async ({ page }) => {
+  await open(page);
+  const urls = new Set<string>();
+  for (const lang of site.languages) {
+    await page.locator(`[data-lang="${lang}"]`).click();
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    for (const colour of site.banners.colours) {
+      await page.locator(`[data-colour="${colour.id}"]`).click();
+      await expect(page.locator(`[data-colour="${colour.id}"]`)).toHaveAttribute('aria-pressed', 'true');
+      const found = await page.evaluate(() => [
+        ...[...document.images].map((img) => img.src),
+        ...[...document.querySelectorAll<HTMLAnchorElement>('a[download]')].map((a) => a.href),
+        ...[...document.querySelectorAll<HTMLLinkElement>('link[rel~="icon"]')].map((l) => l.href),
+      ]);
+      for (const url of found) urls.add(url);
+    }
+  }
+  // 6 formats x 3 colours x 5 languages, the pills, the round seal, the photos, the logos.
+  expect(urls.size).toBeGreaterThan(site.banners.formats.length * site.banners.colours.length * site.languages.length);
+  for (const url of urls) expect(url.startsWith(KIT), `${url} comes from the kit's folder`).toBe(true);
+  // Fetched inside the page: page.request would bypass the fixture's routes.
+  const statuses = await page.evaluate((list) => Promise.all(list.map((u) => fetch(u).then((r) => [u, r.status] as const))), [...urls]);
+  for (const [url, status] of statuses) expect(status, url).toBe(200);
 });

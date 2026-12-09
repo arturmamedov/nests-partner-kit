@@ -1,0 +1,700 @@
+/* The partner kit's page, in the tools page's vocabulary (nestpass-tools web/hub.css): the gradient
+   hero, white cards on cream, pill buttons. Fonts and colours come from tokens.css only, which the
+   banners use too. Light only, like the hub.
+
+   Colour rules (brief §2): bright teal is a fill, or text on night, never text on cream or white
+   (text teal is --teal). No orange, no yellow.
+
+   No inline styles anywhere (the CSP allows none), so each banner colour's swatch is a class here:
+   a new colour id in site.json needs its .sw-{id} (tests/page.spec.ts checks every swatch). */
+
+:root {
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* The hidden attribute wins over any display rule below. */
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font: 500 15px/1.55 'Montserrat', system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+/* On the gradient and on night, the ring is white: the outline sits on the section, not the button. */
+.hero :focus-visible,
+.contact :focus-visible {
+  outline-color: var(--white);
+}
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- Loading, failure, no JavaScript (index.html) */
+
+.boot,
+.noscript {
+  max-width: 560px;
+  margin: 22vh auto 0;
+  padding: 0 20px;
+  text-align: center;
+  font-size: 16px;
+}
+
+.boot p + p {
+  margin-top: 10px;
+}
+
+/* The reload hint waits two seconds: on a normal load the page replaces it before it shows. */
+.boot-slow {
+  color: var(--muted);
+  visibility: hidden;
+  animation: boot-slow 0s 2s forwards;
+}
+
+@keyframes boot-slow {
+  to {
+    visibility: visible;
+  }
+}
+
+.boot-fail {
+  color: var(--night);
+  font-weight: 700;
+}
+
+/* With JavaScript off, only the <noscript> line: "loading" would never end. */
+@media (scripting: none) {
+  .boot {
+    display: none;
+  }
+}
+
+/* ---- Buttons: pills, 44 px high at least */
+
+.btn,
+.lang,
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  font: 600 14px/1.2 'Montserrat', system-ui, sans-serif;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.btn-primary {
+  background: var(--teal-bright);
+  color: var(--night);
+}
+
+.btn-primary:hover {
+  background: var(--teal-hover);
+}
+
+.btn-secondary {
+  border-color: var(--teal);
+  background: var(--white);
+  color: var(--teal);
+}
+
+.btn-secondary:hover {
+  background: rgba(13, 111, 130, 0.08);
+}
+
+.btn-ghost {
+  border-color: rgba(255, 255, 255, 0.7);
+  background: transparent;
+  color: var(--white);
+}
+
+.btn-ghost:hover {
+  border-color: var(--white);
+}
+
+.btn.is-copied {
+  border-color: var(--teal);
+  background: var(--teal);
+  color: var(--white);
+}
+
+/* ---- Hero */
+
+.hero {
+  padding: 36px 20px 112px;
+  background: linear-gradient(to top left, var(--teal-bright), var(--teal), var(--night));
+  color: var(--white);
+}
+
+.hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+
+.hero-logo {
+  width: 132px;
+}
+
+.langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lang {
+  padding: 0 12px;
+  border-color: rgba(255, 255, 255, 0.55);
+  background: transparent;
+  color: var(--white);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+.lang:hover {
+  border-color: var(--white);
+}
+
+.lang[aria-pressed='true'] {
+  border-color: var(--white);
+  background: var(--white);
+  color: var(--night);
+}
+
+h1 {
+  max-width: 18ch;
+  margin-top: 40px;
+  font-family: 'Archivo Black', 'Montserrat', sans-serif;
+  font-size: clamp(34px, 6vw, 60px);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: 0.01em;
+}
+
+.lede {
+  max-width: 640px;
+  margin-top: 18px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 17px;
+}
+
+.lede strong {
+  color: var(--white);
+  font-weight: 700;
+}
+
+/* ---- Sections and cards */
+
+.step {
+  padding: 0 20px 64px;
+}
+
+/* Step 1 overlaps the hero, as the tool cards do on the tools page. */
+.step-link {
+  margin-top: -72px;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+  box-shadow: 0 1px 2px rgba(8, 51, 68, 0.06), 0 10px 28px rgba(8, 51, 68, 0.08);
+}
+
+.step-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.num {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--night);
+  color: var(--teal-bright);
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 17px;
+}
+
+h2 {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+h3 {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.sub {
+  max-width: 68ch;
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.group-title {
+  margin: 36px 0 0;
+  font-size: 17px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.grid-seals {
+  margin-top: 14px;
+}
+
+.grid-texts {
+  grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr));
+}
+
+.grid-logos {
+  grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr));
+  margin-top: 14px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.size,
+.use {
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ---- Step 1: the link */
+
+.link-card {
+  display: grid;
+  gap: 22px;
+  padding: 26px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 18px 20px;
+}
+
+.field label,
+.result .label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+select,
+input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--ink);
+  font: 500 15px 'Montserrat', system-ui, sans-serif;
+}
+
+select:hover,
+input:hover {
+  border-color: var(--teal);
+}
+
+.hint {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.out {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Wraps anywhere: a hostel link with a long partner name still fits a phone. */
+.out code {
+  flex: 1 1 260px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1.5px dashed var(--teal);
+  border-radius: 10px;
+  background: var(--cream);
+  font: 500 14px/1.45 ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+/* ---- Step 2: banners and seals */
+
+.colours {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.chip {
+  padding: 0 16px 0 10px;
+  border-color: var(--line);
+  background: var(--white);
+  color: var(--ink);
+}
+
+.chip:hover {
+  border-color: var(--teal);
+}
+
+.chip[aria-pressed='true'] {
+  border-color: var(--night);
+  background: var(--night);
+  color: var(--white);
+}
+
+.sw {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgba(8, 51, 68, 0.3);
+}
+
+.chip[aria-pressed='true'] .sw {
+  box-shadow: 0 0 0 2px var(--white);
+}
+
+.sw-night {
+  background: var(--night);
+}
+
+.sw-teal {
+  background: var(--teal-bright);
+}
+
+.sw-cream {
+  background: var(--cream);
+}
+
+.banner,
+.seal,
+.text-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+/* The pill is transparent: cream behind it, as behind every preview. */
+.preview {
+  display: grid;
+  place-items: center;
+  height: 220px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--cream);
+}
+
+.preview img {
+  width: auto;
+  height: auto;
+  max-height: 196px;
+}
+
+/* ---- Step 3: texts */
+
+.text-card {
+  padding: 20px;
+}
+
+.text-body {
+  flex: 1;
+}
+
+.text-body a {
+  color: var(--teal);
+  font-weight: 600;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* When the browser refuses to copy: the snippet, selected, to copy by hand. */
+.copy-manual {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  margin-top: 4px;
+  font-size: 13px;
+}
+
+.copy-manual textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1.5px solid var(--teal);
+  border-radius: 10px;
+  font: 500 13px/1.45 ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
+  resize: vertical;
+}
+
+.offscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* ---- Step 4: photos and logos */
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* the preview's corners follow the tile's */
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+}
+
+.photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  height: 130px;
+  padding: 20px;
+}
+
+.logo img {
+  width: auto;
+  max-height: 84px;
+}
+
+.logo.light {
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+}
+
+.logo.dark {
+  background: var(--night);
+}
+
+.tile-info {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px;
+}
+
+/* The title takes two lines before it pushes the button onto its own row. */
+.tile-info h3 {
+  flex: 1 1 10em;
+  font-size: 15px;
+}
+
+/* ---- How to link to us, what we do for you */
+
+.two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: 32px 48px;
+}
+
+.rules,
+.gives {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rules {
+  counter-reset: rule;
+}
+
+.rules li,
+.gives li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 12px;
+  align-items: start;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+}
+
+.rules li::before {
+  content: counter(rule);
+  counter-increment: rule;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--night);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* A bright-teal dot: a fill, not text. */
+.gives li::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  margin: 6px 0 0 8px;
+  border-radius: 50%;
+  background: var(--teal-bright);
+}
+
+/* ---- Contact */
+
+.contact {
+  padding: 56px 20px 48px;
+  background: var(--night);
+  color: var(--white);
+}
+
+.contacts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 28px 48px;
+  margin-top: 22px;
+}
+
+.ct .who {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 14px;
+}
+
+.ct .val {
+  margin: 4px 0 12px;
+  font-size: 18px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.foot-logo {
+  width: 130px;
+  margin-top: 40px;
+}
+
+/* ---- Phones */
+
+@media (max-width: 719px) {
+  .hero {
+    padding: 28px 16px 96px;
+  }
+  .step {
+    padding: 0 16px 48px;
+  }
+  .link-card {
+    padding: 18px;
+  }
+  .contact {
+    padding: 44px 16px 40px;
+  }
+  h2 {
+    font-size: 21px;
+  }
+  .preview {
+    height: auto;
+    min-height: 120px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .lang,
+  .chip {
+    transition: none;
+  }
+}

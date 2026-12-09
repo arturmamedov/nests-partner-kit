@@ -1,4 +1,4 @@
-import { test as base, expect } from '@playwright/test';
+import { test as base, expect, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,8 +9,21 @@ export const root = fileURLToPath(new URL('..', import.meta.url));
 /** Reads a data file the page reads, so no test hard-codes a count, a hostel or a string. */
 export const data = <T = any>(name: string): T => JSON.parse(readFileSync(join(root, 'web', 'data', name), 'utf8'));
 
+/** One language's texts, as the page loads them. */
+export const i18n = (lang: string): Record<string, any> => data(`i18n/${lang}.json`);
+
+/** The tests' own reading of a {name} template, independent of the page's and the renderer's code. */
+export const fill = (template: string, vars: Record<string, string | number>) =>
+  template.replace(/\{(\w+)\}/g, (match, key) => (key in vars ? String(vars[key]) : match));
+
 /** Where the kit lives in production: site.json's baseUrl, https://nestpass.ai/partners/. */
 export const KIT: string = data('site.json').baseUrl;
+
+/** Opens the page (with a #lang hash if given) and waits until kit.js has drawn it from the data. */
+export async function open(page: Page, hash?: string) {
+  await page.goto(hash ? `${KIT}#${hash}` : KIT);
+  await expect(page.locator('html')).toHaveAttribute('data-kit', 'ready');
+}
 
 type Fixtures = { errors: string[]; outside: string[] };
 

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- For partners, not for search engines. robots.txt at the domain root turns every crawler away;
+         this tag covers one that arrives through a link (.htaccess says the same for the images). -->
+    <meta name="robots" content="noindex, nofollow" />
+    <!-- Nothing from outside this folder. In a meta tag only the fetch directives, base-uri and
+         object-src take effect, so frame-ancestors and the like are left out. No inline styles or
+         scripts either: kit.css and kit.js are files. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; object-src 'none'" />
+    <title>Nests Hostels partner kit</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="kit.css" />
+    <script defer src="kit.js"></script>
+  </head>
+  <body>
+    <!-- Shown until kit.js has drawn the page from data/. In both languages, because the language
+         isn't known yet, and here rather than in kit.js, so a kit.js that never runs still leaves a
+         message. kit.css shows the reload line after a moment. -->
+    <div class="boot" id="boot" role="status">
+      <p class="boot-wait">Cargando el kit… · Loading the kit…</p>
+      <p class="boot-slow">¿Tarda demasiado? Recarga la página. · Taking too long? Reload the page.</p>
+      <p class="boot-fail" hidden>No se pudo cargar el kit: recarga la página. · The kit didn't load: please reload the page.</p>
+    </div>
+    <noscript><p class="noscript">Este kit necesita JavaScript. · This kit needs JavaScript.</p></noscript>
+
+    <!-- Every text below comes from data/i18n/{lang}.json through its data-i18n key; kit.js builds the
+         selects and the cards from site.json, pages.json, partners.json and hostels.json. -->
+    <div class="kit" id="kit" hidden>
+      <header class="hero">
+        <div class="wrap">
+          <div class="hero-top">
+            <img class="hero-logo" src="logos/nests-hostels-logo-blanco.png" alt="Nests Hostels" width="1080" height="403" />
+            <div class="langs" id="langs" role="group" data-i18n-label="lLabel"></div>
+          </div>
+          <h1 data-i18n="title"></h1>
+          <p class="lede"><strong data-i18n="leadA"></strong> <span data-i18n="leadB"></span></p>
+        </div>
+      </header>
+
+      <main>
+        <!-- Step 1 overlaps the hero, like the cards on the tools page: the link is the one must-have. -->
+        <section class="step step-link" aria-labelledby="s1">
+          <div class="wrap card link-card">
+            <div class="step-head">
+              <span class="num" aria-hidden="true">1</span>
+              <div>
+                <h2 id="s1" data-i18n="s1"></h2>
+                <p class="sub" data-i18n="s1p"></p>
+              </div>
+            </div>
+            <div class="fields">
+              <div class="field">
+                <label for="dest" data-i18n="fDest"></label>
+                <select id="dest"></select>
+                <p class="hint" data-i18n="destHint"></p>
+              </div>
+              <div class="field">
+                <label for="business" data-i18n="fPartner"></label>
+                <select id="business"></select>
+              </div>
+              <div class="field" id="custom-field" hidden>
+                <label for="custom" data-i18n="fCustom"></label>
+                <input id="custom" type="text" autocomplete="organization" maxlength="80" />
+              </div>
+            </div>
+            <div class="result">
+              <p class="label" id="link-label" data-i18n="yourLink"></p>
+              <div class="out">
+                <code id="link" aria-labelledby="link-label"></code>
+                <button type="button" class="btn btn-primary" data-copy="link" data-i18n="copy"></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="step" id="banners" aria-labelledby="s2">
+          <div class="wrap">
+            <div class="step-head">
+              <span class="num" aria-hidden="true">2</span>
+              <div>
+                <h2 id="s2" data-i18n="s2"></h2>
+                <p class="sub" data-i18n="s2p"></p>
+              </div>
+            </div>
+            <div class="colours" id="colours" role="group" data-i18n-label="cLabel"></div>
+            <div class="grid" id="banner-grid"></div>
+            <h3 class="group-title" data-i18n="seals"></h3>
+            <div class="grid grid-seals" id="seal-grid"></div>
+          </div>
+        </section>
+
+        <section class="step" id="texts" aria-labelledby="s3">
+          <div class="wrap">
+            <div class="step-head">
+              <span class="num" aria-hidden="true">3</span>
+              <div>
+                <h2 id="s3" data-i18n="s3"></h2>
+                <p class="sub" data-i18n="s3p"></p>
+              </div>
+            </div>
+            <div class="grid grid-texts" id="text-grid"></div>
+          </div>
+        </section>
+
+        <section class="step" id="media" aria-labelledby="s4">
+          <div class="wrap">
+            <div class="step-head">
+              <span class="num" aria-hidden="true">4</span>
+              <div>
+                <h2 id="s4" data-i18n="s4"></h2>
+                <p class="sub" data-i18n="s4p"></p>
+              </div>
+            </div>
+            <div class="grid" id="photos"></div>
+            <h3 class="group-title" data-i18n="logos"></h3>
+            <div class="grid grid-logos" id="logos"></div>
+          </div>
+        </section>
+
+        <section class="step" id="rules">
+          <div class="wrap two">
+            <div>
+              <h2 data-i18n="s5"></h2>
+              <ol class="rules">
+                <li data-i18n="r1"></li>
+                <li data-i18n="r2"></li>
+                <li data-i18n="r3"></li>
+              </ol>
+            </div>
+            <div>
+              <h2 data-i18n="s6"></h2>
+              <ul class="gives">
+                <li data-i18n="g1"></li>
+                <li data-i18n="g2"></li>
+                <li data-i18n="g3"></li>
+                <li data-i18n="g4"></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="contact" id="contact" aria-labelledby="s7">
+        <div class="wrap">
+          <h2 id="s7" data-i18n="s7"></h2>
+          <div class="contacts">
+            <div class="ct">
+              <p class="who" data-i18n="waWho"></p>
+              <p class="val" id="wa-number"></p>
+              <a class="btn btn-primary" id="wa" target="_blank" rel="noopener" data-i18n="waBtn"></a>
+            </div>
+            <div class="ct">
+              <p class="who" data-i18n="mailWho"></p>
+              <p class="val" id="mail"></p>
+              <button type="button" class="btn btn-ghost" data-copy="mail" data-i18n="copyMail"></button>
+            </div>
+          </div>
+          <img class="foot-logo" src="logos/nests-hostels-logo-turquesa.png" alt="Nests Hostels" width="1080" height="403" loading="lazy" />
+        </div>
+      </footer>
+    </div>
+
+    <!-- The one live region: says "copied" for the Copy buttons. -->
+    <p class="visually-hidden" id="live" aria-live="polite"></p>
+  </body>
+</html>
