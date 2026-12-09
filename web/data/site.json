@@ -122,6 +122,10 @@
       {
         "id": "cream",
         "label": "cCream"
+      },
+      {
+        "id": "white",
+        "label": "cWhite"
       }
     ],
     "defaultColour": "night",

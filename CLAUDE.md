@@ -53,7 +53,7 @@ php -S 127.0.0.1:8091 -t web   # look at the page
 - **The page never loads `<nest-nav>`.** It is for outsiders; the bar links staff tools.
 - **Colour comes from `tokens.css` only.**
   - Bright teal is never text on cream or white.
-  - No orange: the website keeps it for Book Now. No yellow.
+  - No orange: the website keeps it for Book Now. No yellow, except the White banner's button.
 - **Brand rules.** `data.spec` scans every text file in `web/` for them:
   - Ibiza never appears (the brand firewall).
   - Never "cheap", "barato" or "billig".

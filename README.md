@@ -16,7 +16,7 @@ photos and logos to recommend the hostels.
 web/index.html, kit.css, kit.js   the page: a classic script, no build step
 web/tokens.css                    fonts + colours, linked by the page and by every banner
 web/data/                         site, hostels, pages, partners .json + i18n/{es,en,it,de,fr}.json
-web/banners/                      95 generated banners and pills, committed (the contract below)
+web/banners/                      125 generated banners and pills, committed (the contract below)
 web/seal/ photos/ logos/          the round badge, the photos and logos partners download
 web/fonts/                        Montserrat 500/600/700 + Archivo Black, copied by npm run fonts
 web/.htaccess                     this folder only: cache, X-Robots-Tag, http -> https
@@ -73,7 +73,7 @@ Each is one data edit, then `npm run banners` (when a banner reads it) and `npm 
 2. In `site.json`, add `xx` to `languages`, plus `languageNames.xx` (the language's own name) and
    `languageHomes.xx` (the website's home for it).
 3. Check that the hostel pages exist in that language.
-4. `npm run banners`: 19 new files (6 formats × 3 colours + the pill), which join `published`.
+4. `npm run banners`: 25 new files (6 formats × 4 colours + the pill), which join `published`.
 
 **Banner copy.**
 1. Edit `bannerHeadline`, `bannerSub`, `bannerCta`, `bannerCount` or `sealTop` in the i18n files.
@@ -124,7 +124,7 @@ npm run sync-hostels   # refresh hostels.json from the website (network)
 
 ## Banners
 
-- `npm run banners` draws 95 files: 5 languages × 3 colours × 6 formats, plus one pill per
+- `npm run banners` draws 125 files: 5 languages × 4 colours × 6 formats, plus one pill per
   language.
   - For tuning, draw a subset: `-- --lang de --colour cream`, or `-- --format pill`. A subset leaves
     the lock alone.

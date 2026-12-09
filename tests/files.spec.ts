@@ -87,7 +87,7 @@ test('every image and download on the page answers 200, in every language and co
       for (const url of found) urls.add(url);
     }
   }
-  // 6 formats x 3 colours x 5 languages, the pills, the round seal, the photos, the logos.
+  // 6 formats x 4 colours x 5 languages, the pills, the round seal, the photos, the logos.
   expect(urls.size).toBeGreaterThan(site.banners.formats.length * site.banners.colours.length * site.languages.length);
   for (const url of urls) expect(url.startsWith(KIT), `${url} comes from the kit's folder`).toBe(true);
   // Fetched inside the page: page.request would bypass the fixture's routes.

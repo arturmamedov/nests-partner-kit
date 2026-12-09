@@ -3,7 +3,7 @@
    banners use too. Light only, like the hub.
 
    Colour rules (brief §2): bright teal is a fill, or text on night, never text on cream or white
-   (text teal is --teal). No orange, no yellow.
+   (text teal is --teal). No orange. Yellow only on the White banner's button.
 
    No inline styles anywhere (the CSP allows none), so each banner colour's swatch is a class here:
    a new colour id in site.json needs its .sw-{id} (tests/page.spec.ts checks every swatch). */
@@ -453,6 +453,10 @@ input:hover {
 
 .sw-cream {
   background: var(--cream);
+}
+
+.sw-white {
+  background: var(--white);
 }
 
 .banner,

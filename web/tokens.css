@@ -5,7 +5,8 @@
    No third-party requests. tests/files.spec.ts counts the font URLs below against scripts/fonts.mjs.
 
    Colours: the tools' palette, from nestpass-tools web/hub.css. Bright teal is never text on cream
-   (1.72:1): text teal is --teal. No orange: the website keeps it for Book Now. No yellow. */
+   (1.72:1): text teal is --teal. No orange: the website keeps it for Book Now. No yellow, except
+   --yellow: the White banner's button, as in the original design (Artur, 2026-12-09). */
 
 @font-face {
   font-family: 'Montserrat';
@@ -46,4 +47,5 @@
   --teal-hover: #7adadc;
   --night: #083344;
   --white: #fff;
+  --yellow: #fdb900;
 }

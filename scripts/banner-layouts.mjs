@@ -24,6 +24,9 @@ export const PALETTES = {
   // The dark wordmark (Artur's designer set, 2026-12-09): 5.3:1 on cream, where the turquoise one is 1.72:1.
   // The 1 px border keeps a cream banner from melting into a white page.
   cream: { panel: 'var(--cream)', ink: 'var(--ink)', sub: 'var(--teal)', ctaBg: 'var(--night)', ctaInk: 'var(--white)', border: true, logo: 'logos/nests-hostels-logo-oscuro.png' },
+  // The original design's White: its turquoise wordmark, faint on white by choice (Artur, 2026-12-09),
+  // and its yellow button. Bordered like cream.
+  white: { panel: 'var(--white)', ink: 'var(--night)', sub: 'var(--teal)', ctaBg: 'var(--yellow)', ctaInk: 'var(--night)', border: true, logo: 'logos/nests-hostels-logo-turquesa.png' },
 };
 
 /** The horizontal "Partner oficial" pill: night only, one per language, drawn at 2x. */
